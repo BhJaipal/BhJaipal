@@ -66,7 +66,7 @@
         <img alt="Bun" src="https://bun.sh/logo.svg" width="30" />
       </th>
       <th>
-        <img alt="TS" src="https://www.typescriptlang.org/favicon-32x32.png?v=8944a05a8b601855de116c8a56d3b3ae" width="30" />
+        <img alt="TS" src="https://www.typescriptlang.org/favicon-32x32.png" width="30" />
       </th>
       <th>
         <img alt="Vite" src="assets/vite.png" width="30" />
