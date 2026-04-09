@@ -51,7 +51,7 @@
         <img alt="Python" src="https://www.python.org/static/favicon.ico" width="30" />
       </th>
       <th>
-        <img alt="Go" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Go_Logo_Blue.svg/512px-Go_Logo_Blue.svg.png?20191207190041" width="30" />
+        <img alt="Go" src="assets/go.svg" width="30" />
       </th>
     </tr>
   </thead>
@@ -66,16 +66,7 @@
         <img alt="Bun" src="https://bun.sh/logo.svg" width="30" />
       </th>
       <th>
-        <img alt="TS" src="https://www.typescriptlang.org/favicon-32x32.png" width="30" />
-      </th>
-      <th>
-        <img alt="Vite" src="assets/vite.png" width="30" />
-      </th>
-      <th>
         <img alt="Vue" src="assets/vue.png" width="30" />
-      </th>
-      <th>
-        <img alt="Vuetify" src="assets/vuetify.svg" width="30" />
       </th>
       <th>
         <img alt="Nuxt 3" src="assets/nuxt.svg" width="30" />
