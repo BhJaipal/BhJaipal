@@ -18,25 +18,25 @@
   <thead>
     <tr>
       <th>
-        <img alt="Linux" src="assets/linux.svg" width="30" />
+        <img alt="Linux" src="src/assets/linux.svg" width="30" />
       </th>
       <th>
-        <img alt="Pop OS" src="assets/pop-os.svg" width="30" />
+        <img alt="Pop OS" src="src/assets/pop-os.svg" width="30" />
       </th>
       <th>
-        <img alt="Shell Script" src="assets/bash.svg" width="30" />
+        <img alt="Shell Script" src="src/assets/bash.svg" width="30" />
       </th>
       <th>
-        <img alt="C++" src="assets/cpp3.svg" width="35" />
+        <img alt="C++" src="src/assets/cpp.svg" width="35" />
       </th>
       <th>
-        <img alt="C" src="assets/c.png" width="30" />
+        <img alt="C" src="src/assets/c.png" width="30" />
       </th>
       <th>
-        <img alt="CMake" src="assets/cmake.svg" width="30" />
+        <img alt="CMake" src="src/assets/cmake.svg" width="30" />
       </th>
       <th>
-        <img alt="Meson" src="assets/meson.svg" width="30" />
+        <img alt="Meson" src="src/assets/meson.svg" width="30" />
       </th>
     </tr>
   </thead>
@@ -48,10 +48,10 @@
   <thead>
     <tr>
       <th>
-        <img alt="Python" src="https://www.python.org/static/favicon.ico" width="30" />
+        <img alt="Python" src="src/assets/python.png" width="30" />
       </th>
       <th>
-        <img alt="Go" src="assets/go.svg" width="30" />
+        <img alt="Go" src="src/assets/go.svg" width="30" />
       </th>
     </tr>
   </thead>
@@ -63,28 +63,28 @@
   <thead>
     <tr>
       <th>
-        <img alt="Bun" src="https://bun.sh/logo.svg" width="30" />
+        <img alt="Bun" src="src/assets/bun.svg" width="30" />
       </th>
       <th>
-        <img alt="Vue" src="assets/vue.png" width="30" />
+        <img alt="Vue" src="src/assets/vue.svg" width="30" />
       </th>
       <th>
-        <img alt="Nuxt 3" src="assets/nuxt.svg" width="30" />
+        <img alt="Nuxt 3" src="src/assets/nuxt.svg" width="30" />
       </th>
     </tr>
   </thead>
 </table>
 
-## Apps Dev languages
+## Apps Dev Frameworks
 
 <table>
   <thead>
     <tr>
       <th>
-        <img alt="Flutter" src="https://storage.googleapis.com/cms-storage-bucket/4fd0db61df0567c0f352.png" width="30" />
+        <img alt="Flutter" src="src/assets/flutter.png" width="30" />
       </th>
       <th>
-        <img alt="GTK" src="https://www.gtk.org/assets/img/logo-gtk-sm.png" width="30" />
+        <img alt="GTK" src="src/assets/gtk.png" width="30" />
       </th>
     </tr>
   </thead>
@@ -96,11 +96,12 @@
   <thead>
     <tr>
       <th>
-        <img alt="MongoDB" src="https://www.mongodb.com/assets/images/global/favicon.ico" width="30" />
+        MongoDB
       </th>
       <th>
-        <img alt="Sqlite" src="assets/sqlite.svg" width="30" />
+        SQLite
       </th>
+      <th>MySQL</th>
     </tr>
   </thead>
 </table>
@@ -111,10 +112,10 @@
   <thead>
     <tr>
       <th>
-        <img alt="Markdown" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/1280px_Markdown_with_White_Background.png/960px-1280px_Markdown_with_White_Background.png?20201012215436" width="30" />
+        <img alt="Markdown" src="src/assets/markdown.png" width="30" />
       </th>
       <th>
-        <img alt="Git" src="https://git-scm.com/favicon.ico" width="30" />
+        <img alt="Git" src="src/assets/git.png" width="30" />
       </th>
     </tr>
   </thead>
