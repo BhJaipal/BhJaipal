@@ -2,7 +2,19 @@
 
 @media (prefers-color-scheme: dark) {
 	body {
-		background-color: #202832;
+		background-color: transparent;
+		background-image: url(./dark-wall.jpg);
+		background-position: center;
+		background-size: cover;
+		background-attachment: fixed;
+	}
+
+	a {
+		color: white;
+	}
+	.v-card {
+		background-color: hsla(213, 27%, 17%, 0.5);
+		backdrop-filter: blur(7px);
 	}
 }
 @media (prefers-color-scheme: light) {
@@ -18,19 +30,8 @@
 			lightsalmon
 		);
 	}
-}
 
-a,
-.green {
-	text-decoration: none;
-	color: hsla(160, 100%, 37%, 1);
-	transition: 0.4s;
-	padding: 3px;
-}
-
-.blue {
-	text-decoration: none;
-	color: hsla(160, 100%, 37%, 1);
-	transition: 0.4s;
-	padding: 3px;
+	a {
+		color: black;
+	}
 }

@@ -4,6 +4,8 @@ import { BsGithub, BsLinkedin } from "vue-icons-plus/bs";
 import { FiInstagram } from "vue-icons-plus/fi";
 import { IpAllApplication } from "vue-icons-plus/ip";
 import { SiCodeberg } from "vue-icons-plus/si";
+import AppMenu from "./AppMenu.vue";
+import AppMenuDialog from "./AppMenuDialog.vue";
 
 let links = [
 	{
@@ -40,32 +42,7 @@ let links = [
 <template>
 	<div id="dock-hollow">
 		<section id="dock">
-			<v-dialog max-width="500">
-				<template v-slot:activator="{ props: activatorProps }">
-					<a v-bind="activatorProps" title="Applications">
-						<IpAllApplication color="white" :size="50" />
-					</a>
-				</template>
-
-				<template v-slot:default="{ isActive }">
-					<v-card title="Dialog">
-						<v-card-text>
-							<name>Jaipal Bhanwariya</name>
-							<address>Rajasthan, India</address>
-							<date>Birthday: 18 Nov 2004</date>
-						</v-card-text>
-
-						<v-card-actions>
-							<v-spacer></v-spacer>
-
-							<v-btn
-								text="Close Dialog"
-								@click="isActive.value = false"
-							></v-btn>
-						</v-card-actions>
-					</v-card>
-				</template>
-			</v-dialog>
+			<AppMenuDialog />
 			<template v-for="link in links">
 				<a
 					:href="link.href"
@@ -86,22 +63,13 @@ let links = [
 					</a>
 				</template>
 
-				<template v-slot:default="{ isActive }">
+				<template v-slot:default>
 					<v-card title="Dialog">
 						<v-card-text>
 							<name>Jaipal Bhanwariya</name>
 							<address>Rajasthan, India</address>
 							<date>Birthday: 18 Nov 2004</date>
 						</v-card-text>
-
-						<v-card-actions>
-							<v-spacer></v-spacer>
-
-							<v-btn
-								text="Close Dialog"
-								@click="isActive.value = false"
-							></v-btn>
-						</v-card-actions>
 					</v-card>
 				</template>
 			</v-dialog>
@@ -109,14 +77,15 @@ let links = [
 	</div>
 </template>
 
-<style>
+<style scoped>
 #dock-hollow {
-	position: absolute;
-	height: auto;
-	bottom: 0px;
-	z-index: 10;
+	position: fixed;
+	inset: auto 0 0;
+	z-index: 1000;
 	width: 100%;
+	height: auto;
 	display: flex;
+	align-items: flex-end;
 	justify-content: center;
 }
 a {
@@ -134,11 +103,12 @@ a {
 }
 @media (prefers-color-scheme: dark) {
 	#dock {
-		background-color: hsla(205, 33%, 31%, 0.75);
+		background-color: hsla(205, 33%, 31%, 0.5);
 		backdrop-filter: blur(5px);
 	}
 	.v-card {
-		background-color: #202832;
+		background-color: hsla(213, 27%, 17%, 0.5);
+		backdrop-filter: blur(7px);
 	}
 }
 a {
