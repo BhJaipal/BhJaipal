@@ -1,10 +1,23 @@
 @import "./base.css";
 
-#app {
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 2rem;
-	font-weight: normal;
+@media (prefers-color-scheme: dark) {
+	body {
+		background-color: #202832;
+	}
+}
+@media (prefers-color-scheme: light) {
+	body {
+		background-color: transparent;
+		background-image: repeating-radial-gradient(
+			circle at 15% 85%,
+			rgba(135, 206, 250, 0.7),
+			rgba(0, 255, 255, 0.7),
+			rgba(127, 255, 212, 0.7),
+			lightgoldenrodyellow,
+			lightpink,
+			lightsalmon
+		);
+	}
 }
 
 a,
@@ -20,23 +33,4 @@ a,
 	color: hsla(160, 100%, 37%, 1);
 	transition: 0.4s;
 	padding: 3px;
-}
-
-@media (hover: hover) {
-	a:hover {
-		background-color: hsla(160, 100%, 37%, 0.2);
-	}
-}
-
-@media (min-width: 1024px) {
-	body {
-		display: flex;
-		place-items: center;
-	}
-
-	#app {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		padding: 0 2rem;
-	}
 }
