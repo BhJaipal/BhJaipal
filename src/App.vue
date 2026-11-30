@@ -1,13 +1,5 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from "vue-router";
-import {
-	VDialog,
-	VCard,
-	VCardActions,
-	VCardText,
-	VBtn,
-	VSpacer,
-} from "vuetify/components";
 
 import java from "@/assets/java.png";
 import clang from "@/assets/c.png";
@@ -122,8 +114,8 @@ let files = [
 								</v-btn>
 							</template>
 
-							<template v-slot:default="{ isActive }">
-								<v-card title="Dialog">
+							<template v-slot:default>
+								<v-card :title="row.name">
 									<v-card-text class="skill-list">
 										<div
 											class="box"
@@ -138,15 +130,6 @@ let files = [
 											<p>{{ image.alt }}</p>
 										</div>
 									</v-card-text>
-
-									<v-card-actions>
-										<v-spacer></v-spacer>
-
-										<v-btn
-											text="Close Dialog"
-											@click="isActive.value = false"
-										></v-btn>
-									</v-card-actions>
 								</v-card>
 							</template>
 						</v-dialog>
@@ -176,17 +159,23 @@ header {
 	width: fit-content;
 	display: flex;
 	flex-direction: column;
+	padding: 10px;
+	gap: 10px;
 }
 .skill-logo {
-	width: 50px;
+	max-width: 50px;
+	max-height: 50px;
 }
 .skill-list {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 50px;
+	gap: 20px;
 }
 .box {
 	text-align: center;
+}
+.box:hover {
+	background-color: rgb(35, 35, 65, 0.7);
 }
 .file {
 	height: auto;
@@ -199,12 +188,13 @@ header {
 	flex-direction: column;
 	text-align: center;
 	align-items: center;
+	gap: 5px;
+}
+.file:hover {
+	background-color: rgb(35, 35, 65, 0.7);
 }
 .file div p {
-	width: 100px;
+	width: 80px;
 	white-space: pre-wrap;
-}
-#skills img {
-	width: 50px;
 }
 </style>
