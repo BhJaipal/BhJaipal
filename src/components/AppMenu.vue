@@ -1,106 +1,15 @@
 <script setup lang="ts">
-import java from "@/assets/java.png";
-import clang from "@/assets/c.png";
-import cpplang from "@/assets/cpp.svg";
-import golang from "@/assets/go.svg";
-import python from "@/assets/python.png";
-import typescript from "@/assets/typescript.png";
-import rust from "@/assets/rust.png";
-
-import vue_img from "@/assets/vue.svg";
-import nuxt from "@/assets/nuxt.svg";
-import gtk from "@/assets/gtk.png";
-import flutter from "@/assets/flutter.png";
-
-import bash from "@/assets/bash.svg";
-import cmake from "@/assets/cmake.svg";
-import makefile from "@/assets/Makefile.png";
-import meson from "@/assets/meson.svg";
-
-import linux from "@/assets/linux.svg";
-import pop_os from "@/assets/pop-os.svg";
-import git from "@/assets/git.png";
-import mysql from "@/assets/mysql.png";
-import sqlite from "@/assets/sqlite.svg";
-
-import { BsDatabase, BsFiletypeTxt } from "vue-icons-plus/bs";
-import { AiFillTool } from "vue-icons-plus/ai";
-import { BiLogoVuejs } from "vue-icons-plus/bi";
-import { FcLinux } from "vue-icons-plus/fc";
 import { ref } from "vue";
 import { IpAllApplication } from "vue-icons-plus/ip";
-import { GiDonut } from "vue-icons-plus/gi";
 
-let skills = [
-	[
-		{ src: java, alt: "Java" },
-		{ src: clang, alt: "C" },
-		{ src: cpplang, alt: "C++" },
-		{ src: golang, alt: "Go" },
-		{ src: python, alt: "Python" },
-		{ src: typescript, alt: "TypeScript" },
-		{ src: rust, alt: "Rust" },
-	],
-
-	[
-		{ src: bash, alt: "Bash" },
-		{ src: cmake, alt: "CMake" },
-		{ src: makefile, alt: "Makefile" },
-		{ src: meson, alt: "Meson" },
-		{ src: git, alt: "Git" },
-	],
-
-	[
-		{ src: vue_img, alt: "Vue" },
-		{ src: nuxt, alt: "Nuxt" },
-		{ src: gtk, alt: "GTK" },
-		{ src: flutter, alt: "Flutter" },
-	],
-
-	[
-		{ src: linux, alt: "Linux" },
-		{ src: pop_os, alt: "Pop!_OS" },
-	],
-	[
-		{ src: sqlite, alt: "SQLite" },
-		{ src: mysql, alt: "MySQL" },
-	],
-];
-
-let apps = [
-	{
-		name: "Spinning Donut",
-		logo: GiDonut,
-		href: "/donut",
-	},
-];
-
+import { files as files_without_routes, apps } from "./skills";
 let files = [
 	{
-		name: "Programming Languages",
-		logo: BsFiletypeTxt,
-		list: skills[0],
+		name: "Applications",
+		logo: IpAllApplication,
+		list: [],
 	},
-	{
-		name: "Tools",
-		logo: AiFillTool,
-		list: skills[1],
-	},
-	{
-		name: "Frameworks",
-		logo: BiLogoVuejs,
-		list: skills[2],
-	},
-	{
-		name: "Platform",
-		logo: FcLinux,
-		list: skills[3],
-	},
-	{
-		name: "Database",
-		logo: BsDatabase,
-		list: skills[4],
-	},
+	...files_without_routes,
 ];
 
 let active_file = ref<string>(files[0]!.name);
@@ -111,17 +20,18 @@ function set_active(name: string) {
 </script>
 <template>
 	<div id="app-menu">
-		<div class="skill-list" v-if="active_file == 'Applications'">
-			<a v-for="skill in apps" :href="skill.href">
-				<div class="skill">
-					<component :is="skill.logo" :size="50" />
-
-					<p>{{ skill.name }}</p>
-				</div>
-			</a>
-		</div>
 		<template v-for="file in files">
 			<div class="skill-list" v-if="file.name == active_file">
+				<template v-if="active_file == 'Applications'">
+					<RouterLink v-for="skill in apps" :to="skill.href">
+						<div class="skill">
+							<component :is="skill.logo" :size="50" />
+
+							<p>{{ skill.name }}</p>
+						</div>
+					</RouterLink>
+				</template>
+
 				<div class="skill" v-for="skill in file.list">
 					<img
 						:src="skill.src"
@@ -134,14 +44,6 @@ function set_active(name: string) {
 			</div>
 		</template>
 		<div id="file-list">
-			<button
-				@click="set_active('Applications')"
-				class="file"
-				:class="'Applications' == active_file ? 'active' : ''"
-			>
-				<IpAllApplication :size="50" />
-				<p>Applications</p>
-			</button>
 			<button
 				@click="set_active(file.name)"
 				v-for="file in files"
