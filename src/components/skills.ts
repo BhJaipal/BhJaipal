@@ -1,18 +1,17 @@
-<script setup lang="ts">
 import java from "@/assets/java.png";
 import clang from "@/assets/c.png";
 import cpplang from "@/assets/cpp.svg";
 import golang from "@/assets/go.svg";
 import python from "@/assets/python.png";
-
 import typescript from "@/assets/typescript.png";
+import rust from "@/assets/rust.png";
+
 import vue_img from "@/assets/vue.svg";
 import nuxt from "@/assets/nuxt.svg";
 import gtk from "@/assets/gtk.png";
 import flutter from "@/assets/flutter.png";
 
 import bash from "@/assets/bash.svg";
-import rust from "@/assets/rust.png";
 import cmake from "@/assets/cmake.svg";
 import makefile from "@/assets/Makefile.png";
 import meson from "@/assets/meson.svg";
@@ -24,11 +23,12 @@ import mysql from "@/assets/mysql.png";
 import sqlite from "@/assets/sqlite.svg";
 
 import { BsDatabase, BsFiletypeTxt } from "vue-icons-plus/bs";
-import { AiFillTool } from "vue-icons-plus/ai";
+import { AiFillHome, AiFillTool } from "vue-icons-plus/ai";
 import { BiLogoVuejs } from "vue-icons-plus/bi";
 import { FcLinux } from "vue-icons-plus/fc";
+import { GiDonut } from "vue-icons-plus/gi";
 
-let skills = [
+export const skills = [
 	[
 		{ src: java, alt: "Java" },
 		{ src: clang, alt: "C" },
@@ -64,7 +64,20 @@ let skills = [
 	],
 ];
 
-let files = [
+export const apps = [
+	{
+		name: "Home",
+		logo: AiFillHome,
+		href: "/",
+	},
+	{
+		name: "Spinning Donut",
+		logo: GiDonut,
+		href: "/donut",
+	},
+];
+
+export const files = [
 	{
 		name: "Programming Languages",
 		logo: BsFiletypeTxt,
@@ -91,87 +104,3 @@ let files = [
 		list: skills[4],
 	},
 ];
-</script>
-
-<template>
-	<section id="skills">
-		<div>
-			<template v-for="row in files">
-				<v-dialog max-width="500">
-					<template v-slot:activator="{ props: activatorProps }">
-						<v-btn class="file" v-bind="activatorProps">
-							<div>
-								<component :is="row.logo" :size="50" />
-								<p>{{ row.name }}</p>
-							</div>
-						</v-btn>
-					</template>
-
-					<template v-slot:default>
-						<v-card :title="row.name">
-							<v-card-text class="skill-list">
-								<div class="skill" v-for="image in row.list">
-									<img
-										:src="image.src"
-										:alt="image.alt"
-										:title="image.alt"
-										class="skill-logo"
-									/>
-									<p>{{ image.alt }}</p>
-								</div>
-							</v-card-text>
-						</v-card>
-					</template>
-				</v-dialog>
-			</template>
-		</div>
-	</section>
-</template>
-<style scoped>
-main {
-	line-height: 1.5;
-	max-height: 100vh;
-	display: flex;
-	flex-direction: column;
-	gap: 20px;
-}
-#intro {
-	width: 100%;
-}
-#skills > div {
-	width: fit-content;
-	display: flex;
-	flex-direction: column;
-	padding: 10px;
-	gap: 10px;
-}
-.skill-logo {
-	max-width: 50px;
-	max-height: 50px;
-}
-.skill-list {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 20px;
-}
-.skill {
-	text-align: center;
-}
-
-.file {
-	height: auto;
-	padding: 10px 20px;
-	box-shadow: unset;
-}
-.file div {
-	display: flex;
-	flex-direction: column;
-	text-align: center;
-	align-items: center;
-	gap: 5px;
-}
-.file div p {
-	width: 80px;
-	white-space: pre-wrap;
-}
-</style>
