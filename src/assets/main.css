@@ -8,30 +8,36 @@
 		background-size: cover;
 		background-attachment: fixed;
 	}
-
-	a {
-		color: white;
-	}
-	.v-card {
-		background-color: hsla(213, 27%, 17%, 0.5);
-		backdrop-filter: blur(7px);
-	}
 }
 @media (prefers-color-scheme: light) {
 	body {
 		background-color: transparent;
 		background-image: repeating-radial-gradient(
-			circle at 15% 85%,
-			rgba(135, 206, 250, 0.7),
-			rgba(0, 255, 255, 0.7),
-			rgba(127, 255, 212, 0.7),
+			circle at 0% 100%,
+			rgb(135, 206, 250),
+			rgb(0, 255, 255),
+			rgb(127, 255, 212),
 			lightgoldenrodyellow,
 			lightpink,
 			lightsalmon
 		);
 	}
+}
+.v-card {
+	background: var(--dialog-bg);
+	backdrop-filter: blur(7px);
+}
 
-	a {
-		color: black;
-	}
+.file:not(.active, :hover),
+.skill:not(:hover) {
+	background: none;
+}
+.file:hover {
+	background: var(--file-hover);
+}
+.file.active {
+	background: var(--file-active);
+}
+.skill:hover {
+	background: var(--file-hover);
 }

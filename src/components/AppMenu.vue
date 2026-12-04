@@ -4,15 +4,15 @@ import clang from "@/assets/c.png";
 import cpplang from "@/assets/cpp.svg";
 import golang from "@/assets/go.svg";
 import python from "@/assets/python.png";
-
 import typescript from "@/assets/typescript.png";
+import rust from "@/assets/rust.png";
+
 import vue_img from "@/assets/vue.svg";
 import nuxt from "@/assets/nuxt.svg";
 import gtk from "@/assets/gtk.png";
 import flutter from "@/assets/flutter.png";
 
 import bash from "@/assets/bash.svg";
-import rust from "@/assets/rust.png";
 import cmake from "@/assets/cmake.svg";
 import makefile from "@/assets/Makefile.png";
 import meson from "@/assets/meson.svg";
@@ -28,6 +28,8 @@ import { AiFillTool } from "vue-icons-plus/ai";
 import { BiLogoVuejs } from "vue-icons-plus/bi";
 import { FcLinux } from "vue-icons-plus/fc";
 import { ref } from "vue";
+import { IpAllApplication } from "vue-icons-plus/ip";
+import { GiDonut } from "vue-icons-plus/gi";
 
 let skills = [
 	[
@@ -63,6 +65,14 @@ let skills = [
 		{ src: sqlite, alt: "SQLite" },
 		{ src: mysql, alt: "MySQL" },
 	],
+];
+
+let apps = [
+	{
+		name: "Spinning Donut",
+		logo: GiDonut,
+		href: "/donut",
+	},
 ];
 
 let files = [
@@ -101,6 +111,15 @@ function set_active(name: string) {
 </script>
 <template>
 	<div id="app-menu">
+		<div class="skill-list" v-if="active_file == 'Applications'">
+			<a v-for="skill in apps" :href="skill.href">
+				<div class="skill">
+					<component :is="skill.logo" :size="50" />
+
+					<p>{{ skill.name }}</p>
+				</div>
+			</a>
+		</div>
 		<template v-for="file in files">
 			<div class="skill-list" v-if="file.name == active_file">
 				<div class="skill" v-for="skill in file.list">
@@ -114,8 +133,15 @@ function set_active(name: string) {
 				</div>
 			</div>
 		</template>
-		<hr />
 		<div id="file-list">
+			<button
+				@click="set_active('Applications')"
+				class="file"
+				:class="'Applications' == active_file ? 'active' : ''"
+			>
+				<IpAllApplication :size="50" />
+				<p>Applications</p>
+			</button>
 			<button
 				@click="set_active(file.name)"
 				v-for="file in files"
@@ -130,41 +156,38 @@ function set_active(name: string) {
 </template>
 
 <style scoped>
+a {
+	text-decoration: none;
+	color: inherit;
+	text-align: center;
+}
 #app-menu {
 	margin-top: 10px;
 	width: fit-content;
-	backdrop-filter: blur(5px);
-}
-@media (prefers-color-scheme: dark) {
-	#app-menu {
-		background-color: hsla(215, 23%, 16%, 0.75);
-	}
+	backdrop-filter: blur(1.5px);
+
+	background: var(--app-menu);
 }
 .skill-list {
 	display: grid;
 	grid-template-columns: repeat(8, 1fr);
 	height: calc(80px * 4);
-	width: calc(75px * 8);
+	width: calc(80px * 8);
 	overflow-y: scroll;
 	padding: 10px;
-}
-hr {
-	color: darkslateblue;
-	height: 1px;
+	gap: 0px;
 }
 .skill {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	max-height: 80px;
-	max-width: 75px;
+	max-width: 80px;
 }
 .skill-logo {
 	max-height: 50px;
 	max-width: 50px;
-}
-.skill:hover {
-	background-color: rgb(35, 35, 65, 0.7);
 }
 #file-list {
 	display: flex;
@@ -184,14 +207,8 @@ hr {
 	height: auto;
 	min-width: 0;
 	border: none;
-	background: none;
 }
-.file:hover {
-	background-color: rgb(35, 35, 65, 0.7);
-}
-.file.active {
-	background-color: hsla(215, 15%, 10%, 0.75);
-}
+
 .file p {
 	white-space: pre-wrap;
 }

@@ -2,9 +2,7 @@
 import { BiSolidUser } from "vue-icons-plus/bi";
 import { BsGithub, BsLinkedin } from "vue-icons-plus/bs";
 import { FiInstagram } from "vue-icons-plus/fi";
-import { IpAllApplication } from "vue-icons-plus/ip";
 import { SiCodeberg } from "vue-icons-plus/si";
-import AppMenu from "./AppMenu.vue";
 import AppMenuDialog from "./AppMenuDialog.vue";
 
 let links = [
@@ -66,9 +64,9 @@ let links = [
 				<template v-slot:default>
 					<v-card title="Dialog">
 						<v-card-text>
-							<name>Jaipal Bhanwariya</name>
+							<p>Jaipal Bhanwariya</p>
 							<address>Rajasthan, India</address>
-							<date>Birthday: 18 Nov 2004</date>
+							<p>Birthday: 18 Nov 2004</p>
 						</v-card-text>
 					</v-card>
 				</template>
@@ -98,17 +96,12 @@ a {
 	flex-direction: row;
 	justify-content: space-evenly;
 
-	background-color: hsla(205, 99%, 70%, 75%);
+	background-color: hsla(205, 99%, 70%, 50%);
 	backdrop-filter: blur(5px);
 }
 @media (prefers-color-scheme: dark) {
 	#dock {
 		background-color: hsla(205, 33%, 31%, 0.5);
-		backdrop-filter: blur(5px);
-	}
-	.v-card {
-		background-color: hsla(213, 27%, 17%, 0.5);
-		backdrop-filter: blur(7px);
 	}
 }
 a {
