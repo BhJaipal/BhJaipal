@@ -17,6 +17,11 @@ const router = createRouter({
 			// which is lazy-loaded when the route is visited.
 			component: () => import("../views/Donut.vue"),
 		},
+		{
+			path: "/sort",
+			name: "sort",
+			component: () => import("../views/Sort.vue"),
+		},
 	],
 });
 

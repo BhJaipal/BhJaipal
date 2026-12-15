@@ -2,7 +2,7 @@
 	<section id="about">
 		<div id="controls">
 			<button id="play" @click="pause = !pause">
-				{{ pause ? "Pause" : "Play" }}
+				{{ pause ? "Paused" : "Playing" }}
 			</button>
 			<RouterLink to="/">
 				<button>Home</button>
@@ -200,9 +200,9 @@ button {
 	padding: 10px;
 	font-size: large;
 	border-radius: 10px;
-	top: 120px;
 	cursor: pointer;
 	width: 144px;
+	top: 120px;
 	left: 100px;
 }
 @media (prefers-color-scheme: dark) {
