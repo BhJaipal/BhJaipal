@@ -8,7 +8,7 @@ export default class Renderer {
 	fs: string;
 	vs: string;
 	canvas: HTMLCanvasElement;
-	context: WebGL2RenderingContext | null;
+	context!: WebGL2RenderingContext;
 	clearOnce: boolean;
 	program: WebGLProgram;
 
@@ -19,7 +19,6 @@ export default class Renderer {
 		this.canvas = canvas;
 
 		this.program = WebGLProgram;
-		this.context = null;
 		this.clearOnce = true;
 
 		this.array = WebGLVertexArrayObject;
@@ -29,17 +28,7 @@ export default class Renderer {
 		this.vs = "";
 	}
 
-	/**
-	 *
-	 * @param {boolean} useGL Use WebGL to visualize data
-	 * @param {boolean} stretch_to_bigger Used for Canvas 2D context, stretchs the canvas to 1600\*800 but data look blur as 2D context is only meant for 300\*150
-	 * @default useGL true
-	 * @default stretch_to_bigger false
-	 */
 	createContext() {
-		/**
-		 * @type {WebGL2RenderingContext}
-		 */
 		let gl = this.canvas.getContext("webgl2");
 		if (gl == null) {
 			throw "Cannot get Web GL2 context";
@@ -89,31 +78,23 @@ export default class Renderer {
 	 * @default a 1
 	 */
 	clear(r = 0.15625, g = 0.15625, b = 0.15625, a = 1): void {
-		if (this.context instanceof WebGL2RenderingContext) {
-			if (!this.clearOnce) {
-				this.context.clearColor(r, g, b, a);
-				this.clearOnce = false;
-			}
-			this.context.clear(
-				this.context.COLOR_BUFFER_BIT | this.context.DEPTH_BUFFER_BIT,
-			);
+		if (!this.clearOnce) {
+			this.context.clearColor(r, g, b, a);
+			this.clearOnce = false;
 		}
+		this.context.clear(
+			this.context.COLOR_BUFFER_BIT | this.context.DEPTH_BUFFER_BIT,
+		);
 	}
 
 	use(
 		fn: (gl: WebGL2RenderingContext, program_id: WebGLProgram) => void,
 	): void {
-		if (this.context instanceof WebGL2RenderingContext)
-			fn(this.context, this.program);
+		fn(this.context, this.program);
 	}
 
 	glBind() {
-		if (this.context instanceof WebGL2RenderingContext) {
-			this.context.bindVertexArray(this.array);
-			this.context.bindBuffer(
-				this.context.ARRAY_BUFFER,
-				this.vertexBuffer,
-			);
-		}
+		this.context.bindVertexArray(this.array);
+		this.context.bindBuffer(this.context.ARRAY_BUFFER, this.vertexBuffer);
 	}
 }

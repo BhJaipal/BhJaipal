@@ -26,7 +26,7 @@ import { BsDatabase, BsFiletypeTxt } from "vue-icons-plus/bs";
 import { AiFillHome, AiFillTool } from "vue-icons-plus/ai";
 import { BiLogoVuejs } from "vue-icons-plus/bi";
 import { FcLinux } from "vue-icons-plus/fc";
-import { GiDonut } from "vue-icons-plus/gi";
+import { GiDonut, GiNetworkBars } from "vue-icons-plus/gi";
 
 export const skills = [
 	[
@@ -74,6 +74,11 @@ export const apps = [
 		name: "Spinning Donut",
 		logo: GiDonut,
 		href: "/donut",
+	},
+	{
+		name: "Sorting",
+		logo: GiNetworkBars,
+		href: "/sort",
 	},
 ];
 
