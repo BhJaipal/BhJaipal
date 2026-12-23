@@ -4,7 +4,7 @@ import { AiOutlineFolder } from "vue-icons-plus/ai";
 </script>
 
 <template>
-	<v-dialog max-width="500">
+	<v-dialog>
 		<template v-slot:activator="{ props: activatorProps }">
 			<a v-bind="activatorProps" title="Folders">
 				<AiOutlineFolder color="white" :size="50" />

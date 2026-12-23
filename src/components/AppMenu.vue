@@ -67,6 +67,7 @@ a {
 	margin-top: 10px;
 	width: fit-content;
 	backdrop-filter: blur(1.5px);
+	align-self: center;
 
 	background: var(--app-menu);
 }
@@ -116,11 +117,29 @@ a {
 }
 @media (max-width: 1000px) {
 	#app-menu {
-		margin-inline: -10vw;
+		width: 80%;
 	}
 }
 
-@media (max-width: 700px) {
+@media (max-width: 800px) {
+	.skill-list {
+		grid-template-columns: repeat(6, 1fr);
+		height: 30vh;
+		width: 100%;
+		align-content: start;
+		justify-content: space-evenly;
+		gap: 10px;
+	}
+	#app-menu {
+		width: 90vw;
+	}
+	#file-list {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr 1fr;
+		grid-auto-flow: row;
+	}
+}
+@media (max-width: 550px) {
 	.skill-list {
 		grid-template-columns: repeat(4, 1fr);
 		height: 30vh;
@@ -130,8 +149,7 @@ a {
 		gap: 10px;
 	}
 	#app-menu {
-		width: 100%;
-		margin-inline: auto;
+		width: 90vw;
 	}
 	#file-list {
 		display: grid !important;

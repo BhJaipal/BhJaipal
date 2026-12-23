@@ -3,7 +3,10 @@
 		<canvas id="screen" ref="canvas"></canvas>
 		<div id="menu">
 			<button id="reset" @click="start_main">Randomize</button>
-			<div id="color-use-box" @click="data.use_color = !data.use_color">
+			<button
+				id="color-use-box"
+				@click="data.use_color = !data.use_color"
+			>
 				<label for="color-use">Use colors</label>
 				<input
 					id="color-use"
@@ -11,7 +14,7 @@
 					@click="data.use_color = !data.use_color"
 					:checked="data.use_color"
 				/>
-			</div>
+			</button>
 			<button
 				id="stop-current"
 				@click="stop_current"
@@ -217,7 +220,7 @@ select {
 
 #color-use-box {
 	display: flex;
-	justify-content: space-between;
+	justify-content: space-between !important;
 	align-items: center;
 	padding-right: 10px;
 }
