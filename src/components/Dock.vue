@@ -86,6 +86,12 @@ let links = [
 	align-items: flex-end;
 	justify-content: center;
 }
+@media (min-width: 700px) {
+	#dock {
+		width: 100%;
+	}
+}
+
 a {
 	padding: 10px;
 	cursor: pointer;

@@ -197,8 +197,8 @@ select {
 	grid-auto-flow: column;
 	gap: 10px;
 
-	top: 50px;
-	left: 100px;
+	top: 25px;
+	left: 50px;
 
 	height: min-content;
 	width: fit-content;
@@ -280,6 +280,44 @@ a {
 	input:hover {
 		outline: none;
 		border: 2px solid cornflowerblue;
+	}
+}
+
+@media (max-width: 750px) {
+	#menu {
+		left: 5vw;
+		width: 90vw;
+		grid-template-columns: 1fr 1fr 1fr;
+		grid-auto-flow: row;
+		align-content: space-evenly;
+		row-gap: 20px;
+	}
+	#menu > * {
+		width: 100%;
+	}
+	#screen {
+		margin-top: 30px;
+		width: 100%;
+		height: 30vh;
+	}
+}
+@media (max-width: 550px) {
+	#menu {
+		left: 5vw;
+		grid-template-columns: 1fr 1fr;
+		grid-auto-flow: row;
+		align-items: center;
+		row-gap: 10px;
+		width: 90vw;
+		column-gap: 20px;
+	}
+	#menu > * {
+		width: 100%;
+	}
+	#screen {
+		margin-top: 50px;
+		width: 100%;
+		height: 30vh;
 	}
 }
 </style>

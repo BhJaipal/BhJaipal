@@ -70,6 +70,7 @@ a {
 
 	background: var(--app-menu);
 }
+
 .skill-list {
 	display: grid;
 	grid-template-columns: repeat(8, 1fr);
@@ -77,7 +78,6 @@ a {
 	width: calc(80px * 8);
 	overflow-y: scroll;
 	padding: 10px;
-	gap: 0px;
 }
 .skill {
 	display: flex;
@@ -113,5 +113,30 @@ a {
 
 .file p {
 	white-space: pre-wrap;
+}
+@media (max-width: 1000px) {
+	#app-menu {
+		margin-inline: -10vw;
+	}
+}
+
+@media (max-width: 700px) {
+	.skill-list {
+		grid-template-columns: repeat(4, 1fr);
+		height: 30vh;
+		width: 100%;
+		align-content: start;
+		justify-content: space-evenly;
+		gap: 10px;
+	}
+	#app-menu {
+		width: 100%;
+		margin-inline: auto;
+	}
+	#file-list {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr 1fr;
+		grid-auto-flow: row;
+	}
 }
 </style>

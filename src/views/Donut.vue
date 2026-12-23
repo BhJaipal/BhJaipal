@@ -1,5 +1,5 @@
 <template>
-	<section id="about">
+	<section id="donut">
 		<div id="controls">
 			<button id="play" @click="pause = !pause">
 				{{ pause ? "Paused" : "Playing" }}
@@ -172,10 +172,10 @@ a {
 	text-decoration: none;
 	color: inherit;
 }
-#about {
+#donut {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: space-evenly;
 	align-items: center;
 	height: 100vh;
 	gap: 20px;
@@ -184,7 +184,7 @@ a {
 	background-color: rgba(50, 50, 75, 0.5);
 	backdrop-filter: blur(3px);
 	width: 60vw;
-	height: 60vh;
+	height: 40vw;
 }
 
 #controls {
@@ -202,8 +202,6 @@ button {
 	border-radius: 10px;
 	cursor: pointer;
 	width: 144px;
-	top: 120px;
-	left: 100px;
 }
 @media (prefers-color-scheme: dark) {
 	button {
@@ -224,6 +222,18 @@ button {
 	button:hover {
 		outline: none;
 		border: 2px solid cornflowerblue;
+	}
+}
+
+@media (max-width: 700px) {
+	#donut {
+		justify-content: start;
+		margin-top: 25px;
+		gap: 100px;
+	}
+	#screen {
+		width: 80vw;
+		height: 50vw;
 	}
 }
 </style>
