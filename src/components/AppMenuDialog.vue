@@ -20,6 +20,9 @@ import { AiOutlineFolder } from "vue-icons-plus/ai";
 .v-overlay-container .v-overlay {
 	height: 0px;
 }
+.v-overlay__scrim {
+	height: fit-content;
+}
 a {
 	padding: 10px;
 	cursor: pointer;
